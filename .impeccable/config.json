@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-10-10T20:04:01.663Z",
+        "reason": "Claude: img lives inside a <template>; src is set at runtime by app.js"
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Detox Tube</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%233f7d6e'/%3E%3Cpath d='M13 10l9 6-9 6z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar" hidden>
+    <a class="brand" href="/" data-link>Detox&nbsp;Tube</a>
+    <form class="search search--compact" role="search">
+      <input name="q" type="search" placeholder="Cerca…" autocomplete="off" aria-label="Cerca video" required>
+      <button type="submit">Cerca</button>
+    </form>
+    <label class="toggle" title="Nasconde le miniature dei video nei risultati">
+      <input type="checkbox" id="hide-thumbs"> Nascondi miniature
+    </label>
+  </header>
+
+  <main id="view"></main>
+
+  <template id="tpl-home">
+    <section class="home">
+      <h1>Cosa vuoi guardare?</h1>
+      <p class="hint">Niente feed, niente Shorts, niente suggeriti. Cerca solo quello che ti serve.</p>
+      <form class="search search--big" role="search">
+        <input name="q" type="search" placeholder="Parole chiave o link di YouTube" autocomplete="off" aria-label="Cerca video" required autofocus>
+        <button type="submit">Cerca</button>
+      </form>
+    </section>
+  </template>
+
+  <template id="tpl-search">
+    <section class="results">
+      <form class="filters">
+        <label>Ordina
+          <select name="sort">
+            <option value="relevance">Pertinenza</option>
+            <option value="popularity">Popolarità</option>
+          </select>
+        </label>
+        <label>Data
+          <select name="date">
+            <option value="all">Qualsiasi</option>
+            <option value="today">Oggi</option>
+            <option value="week">Questa settimana</option>
+            <option value="month">Questo mese</option>
+            <option value="year">Quest'anno</option>
+          </select>
+        </label>
+        <label>Durata
+          <select name="duration">
+            <option value="all">Qualsiasi</option>
+            <option value="under_three_mins">Meno di 3 min</option>
+            <option value="three_to_twenty_mins">3–20 min</option>
+            <option value="over_twenty_mins">Più di 20 min</option>
+          </select>
+        </label>
+      </form>
+      <p class="status" role="status"></p>
+      <ol class="list"></ol>
+      <button class="more" type="button" hidden>Carica altri risultati</button>
+    </section>
+  </template>
+
+  <template id="tpl-item">
+    <li class="item">
+      <a class="item__link" data-link>
+        <span class="thumb"><img loading="lazy" alt=""><span class="duration"></span></span>
+        <span class="meta">
+          <span class="title"></span>
+          <span class="sub"></span>
+          <span class="snippet"></span>
+        </span>
+      </a>
+    </li>
+  </template>
+
+  <template id="tpl-watch">
+    <section class="watch">
+      <a class="back" href="/" data-link>← Torna ai risultati</a>
+      <div class="player">
+        <div id="yt-player"></div>
+        <div class="ended" hidden>
+          <p>Video finito.</p>
+          <div class="ended__actions">
+            <button type="button" class="replay">Riguarda</button>
+            <a class="back-to-results" href="/" data-link>Torna alla ricerca</a>
+          </div>
+        </div>
+      </div>
+      <h1 class="watch__title"></h1>
+      <p class="watch__sub"></p>
+      <details class="desc">
+        <summary>Descrizione</summary>
+        <div class="desc__body"></div>
+      </details>
+      <p class="fallback" hidden>
+        Questo video non può essere riprodotto qui (l'autore ha disattivato l'incorporamento).
+        <a class="fallback__link" target="_blank" rel="noopener noreferrer">Apri solo questo video su YouTube</a>
+      </p>
+    </section>
+  </template>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
